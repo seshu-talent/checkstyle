@@ -24,7 +24,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.LineNumberReader;
 import java.io.Reader;
-import java.io.StringReader;
 import java.net.URI;
 import java.nio.charset.Charset;
 import java.nio.charset.UnsupportedCharsetException;
@@ -167,7 +166,7 @@ public abstract class AbstractHeaderCheck extends AbstractFileSetCheck
             final String headerExpandedNewLines = ESCAPED_LINE_FEED_PATTERN
                     .matcher(header).replaceAll("\n");
 
-            try (Reader headerReader = new StringReader(headerExpandedNewLines)) {
+            try (Reader headerReader = Reader.of(headerExpandedNewLines)) {
                 loadHeader(headerReader);
             }
             catch (final IOException exc) {
